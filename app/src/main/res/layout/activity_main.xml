@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ConstraintLayout: Es un contenedor flexible y potente de Android que permite
+    posicionar y dimensionar elementos (views) usando restricciones (constraints)
+    en relación con otros elementos o con el contenedor padre.
+
+    CARACTERÍSTICAS PRINCIPALES:
+    1. Posicionamiento relativo: Los elementos se posicionan mediante constraints
+       (restricciones) respecto a otros elementos o al padre.
+    2. Cadenas (Chains): Permite agrupar elementos y distribuirlos de forma
+       uniforme horizontal o verticalmente.
+    3. Guidelines: Líneas invisibles de referencia que ayudan a posicionar elementos
+       con precisión (porcentaje o distancia fija).
+    4. Bias: Permite controlar la posición exacta de un elemento entre dos constraints
+       usando un valor de 0.0 a 1.0.
+    5. Eliminación de layouts anidados: Reduce la jerarquía de vistas, mejorando
+       el rendimiento de la interfaz.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <!--
+        CARACTERÍSTICA 1: POSICIONAMIENTO RELATIVO (Constraints básicos)
+        Este TextView se posiciona usando constraints al padre (parent).
+        - app:layout_constraintTop_toTopOf="parent" → Se ancla al borde superior del padre.
+        - app:layout_constraintStart_toStartOf="parent" → Se ancla al inicio (izquierda).
+        - app:layout_constraintEnd_toEndOf="parent" → Se ancla al final (derecha).
+        Al tener start y end al padre, el texto se centra horizontalmente.
+    -->
+    <TextView
+        android:id="@+id/tvTitulo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Formulario de Registro"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#1565C0"
+        android:gravity="center"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!--
+        CARACTERÍSTICA 2: GUIDELINE (Línea guía invisible)
+        Un Guideline es una línea invisible que sirve como referencia para posicionar
+        otros elementos. En este caso:
+        - android:orientation="vertical" → La guía es vertical.
+        - app:layout_constraintGuide_percent="0.35" → Se ubica al 35% del ancho
+          del contenedor, lo que nos permite alinear las etiquetas a la izquierda
+          y los campos de texto a la derecha de esta línea.
+    -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineVertical"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.35" />
+
+    <!--
+        Etiqueta "Nombre:" posicionada a la izquierda de la guideline.
+        - app:layout_constraintEnd_toStartOf="@id/guidelineVertical" → Su borde derecho
+          se ancla al inicio de la guideline.
+        - app:layout_constraintBaseline_toBaselineOf="@id/etNombre" → Se alinea
+          verticalmente con la línea base del EditText, para que el texto quede
+          a la misma altura.
+    -->
+    <TextView
+        android:id="@+id/tvNombre"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nombre:"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/guidelineVertical"
+        app:layout_constraintBaseline_toBaselineOf="@id/etNombre" />
+
+    <!--
+        Campo de texto "Nombre" posicionado a la derecha de la guideline.
+        - android:layout_width="0dp" → El ancho se determina por las constraints
+          (ocupa todo el espacio entre la guideline y el borde derecho del padre).
+        - app:layout_constraintStart_toEndOf="@id/guidelineVertical" → Inicia
+          después de la guideline.
+        - app:layout_constraintTop_toBottomOf="@id/tvTitulo" → Se posiciona debajo
+          del título.
+    -->
+    <EditText
+        android:id="@+id/etNombre"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Ingrese su nombre"
+        android:inputType="textPersonName"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="24dp"
+        android:minHeight="48dp"
+        app:layout_constraintStart_toEndOf="@id/guidelineVertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitulo" />
+
+    <!-- Etiqueta "Email:" alineada con la guideline y con el campo de email -->
+    <TextView
+        android:id="@+id/tvEmail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Email:"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/guidelineVertical"
+        app:layout_constraintBaseline_toBaselineOf="@id/etEmail" />
+
+    <!--
+        Campo de texto "Email" encadenado verticalmente debajo del campo Nombre.
+        - app:layout_constraintTop_toBottomOf="@id/etNombre" → Se posiciona
+          justo debajo del campo Nombre. Esto demuestra el POSICIONAMIENTO RELATIVO
+          entre elementos hermanos (no solo respecto al padre).
+    -->
+    <EditText
+        android:id="@+id/etEmail"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Ingrese su email"
+        android:inputType="textEmailAddress"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="16dp"
+        android:minHeight="48dp"
+        app:layout_constraintStart_toEndOf="@id/guidelineVertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etNombre" />
+
+    <!-- Etiqueta "Edad:" alineada con la guideline -->
+    <TextView
+        android:id="@+id/tvEdad"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Edad:"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/guidelineVertical"
+        app:layout_constraintBaseline_toBaselineOf="@id/etEdad" />
+
+    <!-- Campo de texto "Edad" debajo del email -->
+    <EditText
+        android:id="@+id/etEdad"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Ingrese su edad"
+        android:inputType="number"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="16dp"
+        android:minHeight="48dp"
+        app:layout_constraintStart_toEndOf="@id/guidelineVertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etEmail" />
+
+    <!--
+        CARACTERÍSTICA 3: CADENAS HORIZONTALES (Chains)
+        Los dos botones siguientes forman una "chain" (cadena) horizontal.
+        Una chain se crea cuando dos o más elementos están conectados bidireccionalmente.
+        - El botón "Registrar" tiene: constraintEnd_toStartOf="@id/btnLimpiar"
+        - El botón "Limpiar" tiene: constraintStart_toEndOf="@id/btnRegistrar"
+        Esto crea una cadena. El estilo de la cadena se define con:
+        - app:layout_constraintHorizontal_chainStyle="spread" → Distribuye los
+          elementos uniformemente en el espacio disponible.
+        Otros estilos de cadena: "packed" (agrupados al centro), "spread_inside"
+        (extremos pegados a los bordes).
+    -->
+    <Button
+        android:id="@+id/btnRegistrar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Registrar"
+        android:backgroundTint="#1565C0"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnLimpiar"
+        app:layout_constraintTop_toBottomOf="@id/etEdad" />
+
+    <Button
+        android:id="@+id/btnLimpiar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Limpiar"
+        android:backgroundTint="#C62828"
+        android:layout_marginTop="32dp"
+        android:layout_marginStart="8dp"
+        app:layout_constraintStart_toEndOf="@id/btnRegistrar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etEdad" />
+
+    <!--
+        CARACTERÍSTICA 4: BIAS (Control de posición proporcional)
+        Este TextView muestra el resultado del registro.
+        - app:layout_constraintVertical_bias="0.6" → Controla la posición vertical
+          del elemento entre sus constraints superior e inferior. Un valor de 0.5
+          lo centraría exactamente; 0.6 lo desplaza ligeramente hacia abajo.
+          Esto permite un posicionamiento preciso sin usar márgenes fijos.
+        - android:layout_width="0dp" (match_constraint) → El ancho se adapta
+          completamente a las constraints horizontales (de padre a padre).
+    -->
+    <TextView
+        android:id="@+id/tvResultado"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textSize="16sp"
+        android:textColor="#2E7D32"
+        android:gravity="center"
+        android:background="#E8F5E9"
+        android:padding="16dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/btnRegistrar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_bias="0.3" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
